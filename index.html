@@ -653,7 +653,7 @@ npx wrangler pages deploy ./public \
       <section id="pro" aria-labelledby="h-pro">
         <div class="sec-head">
           <div class="plate"><h2 id="h-pro">ABISMAL HELLFIRE PRO <span class="accent">— $100 MXN AL MES</span></h2></div>
-          <p>Suscripción mensual. Pago seguro con Stripe. Cancela cuando quieras.</p>
+          <p>Empieza con <b>5 escuchas gratis</b> de muestra (1 escucha = 1 clic en Spotify/YouTube Music o 1 PLAY del Abismal Engine). Después, Abismal Hellfire Pro: suscripción mensual, pago seguro con Stripe, cancela cuando quieras.</p>
         </div>
 
         <div class="btn-row" style="gap:14px;">
@@ -829,8 +829,8 @@ npx wrangler pages deploy ./public \
             '<div class="cell"><p class="k">Intensidad</p><p class="v">' + g.intensity + ' / 5 llamas</p></div>' +
           '</div>' +
           '<p class="bands-line"><b>Bandas clave:</b> ' + g.bands.join(' • ') + ' &nbsp;·&nbsp; En la plataforma: el motor musical etiqueta cada track con estos rasgos y Colab verifica la clasificación.</p>' +
-          '<a class="spotify-btn" href="' + g.spotify + '" target="_blank" rel="noopener">▶ Escuchar en Spotify</a>' +
-          '<a class="ytmusic-btn" href="https://music.youtube.com/search?q=' + encodeURIComponent(g.name) + '" target="_blank" rel="noopener">▶ Escuchar en YouTube Music</a>';
+          '<a class="spotify-btn listen-btn" data-listen="spotify" href="' + g.spotify + '" target="_blank" rel="noopener">▶ Escuchar en Spotify</a>' +
+          '<a class="ytmusic-btn listen-btn" data-listen="youtube-music" href="https://music.youtube.com/search?q=' + encodeURIComponent(g.name) + '" target="_blank" rel="noopener">▶ Escuchar en YouTube Music</a>';
       }
       document.getElementById('familyChips').addEventListener('click', function(e){
         var btn = e.target.closest('.chip');
@@ -882,6 +882,7 @@ npx wrangler pages deploy ./public \
   <label>Distorsión <input id="aeDrive" type="range" min="10" max="80" value="35" style="width:100px;vertical-align:middle"></label>
   <label>Riff <select id="aeRiff" style="background:#222;color:#fff;padding:6px"><option value="thrash">Thrash — 180 BPM</option><option value="death">Death — 200 BPM</option><option value="doom">Doom — 70 BPM</option></select></label>
   <span id="aeStatus" style="color:#ffb3b3;font-size:13px">Listo. Pulsa PLAY.</span>
+  <span id="freeCounter" style="font-weight:700;color:#ffb347;white-space:nowrap">Gratis: 5 de 5 escuchas</span>
 </div>
 <script>
 (function(){
@@ -994,6 +995,20 @@ npx wrangler pages deploy ./public \
   });
 })();
 </script>
+
+
+  <!-- PAYWALL MVP: 5 escuchas gratis -> Abismal Hellfire Pro $100 MXN/mes (paywall suave, ver paywall.js) -->
+  <div id="paywallModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="paywallTitle">
+    <div class="paywall-card">
+      <h2 id="paywallTitle">Se acabaron tus 5 escuchas gratis</h2>
+      <p>Escuchaste la muestra completa. Para seguir escuchando los 15 subgéneros del mapa y el Abismal Engine, activa Abismal Hellfire Pro.</p>
+      <p class="paywall-price">$100 MXN al mes · cancela cuando quieras</p>
+      <a id="paywallCta" class="paywall-cta" href="https://buy.stripe.com/14AcN628G3dca8Dbtm7bW02" target="_blank" rel="noopener">Activar Pro — $100 MXN/mes</a>
+      <button id="paywallClose" class="paywall-ghost" type="button">Seguir explorando el mapa (sin escuchar)</button>
+      <p class="paywall-note">Pago seguro con Stripe. El mapa, los datos de cada subgénero y el buscador siguen siendo gratis. El desbloqueo Pro se guarda en este navegador.</p>
+    </div>
+  </div>
+  <script src="paywall.js"></script>
 
   </body>
 </html>
