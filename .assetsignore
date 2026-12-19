@@ -1,5 +1,9 @@
 wrangler.toml
 README.md
 .assetsignore
+package.json
+package-lock.json
+node_modules
+.wrangler
 .git
 .github
