@@ -1,8 +1,7 @@
-name = "metal-music-hub"
+name = "rey-midas"
 compatibility_date = "2026-11-16"
-pages_build_output_dir = "."
 
-# Cloudflare Pages: proyecto estatico, sin build.
-# En el dashboard de Pages: Framework preset = None, Build command = (vacio),
-# Build output directory = .
-# Dominio personalizado: iaabismalhellfire.net
+# Workers Builds + static assets: sitio estatico en la raiz del repo.
+# Antes era config de Pages (pages_build_output_dir), que Workers Builds rechaza.
+[assets]
+directory = "."
